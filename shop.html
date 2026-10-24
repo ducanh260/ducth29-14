@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShopVN – Web bán hàng</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mut:#6b7280;--pri:#e11d48;--bd:#e5e7eb;--ok:#16a34a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1b2026;--tx:#eceff3;--mut:#9aa3af;--bd:#2a313a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111418;--card:#1b2026;--tx:#eceff3;--mut:#9aa3af;--bd:#2a313a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--pri);cursor:pointer}
+#q{flex:1;min-width:160px;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--pri)}
+.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.sm{padding:4px 9px;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.ic{font-size:56px;text-align:center;cursor:pointer;background:var(--bg);border-radius:10px;padding:10px}
+.price{color:var(--pri);font-weight:700}
+.mut{color:var(--mut);font-size:13px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.tbl{overflow-x:auto}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:8px}.ic{min-height:165px}.ic svg,.ic img{height:160px}}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.md{background:var(--card);border-radius:14px;padding:20px;max-width:440px;width:100%;max-height:90vh;overflow:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:var(--bg);border:1px solid var(--bd)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+#toast.on{opacity:1}
+.qty{display:inline-flex;gap:6px;align-items:center}
+h2{margin:0 0 12px}
+header{backdrop-filter:blur(10px)}
+.logo{background:linear-gradient(90deg,#e11d48,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:22px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:16px;padding:28px;border-radius:20px;color:#fff;background:linear-gradient(120deg,#e11d48,#f97316 75%);margin-bottom:16px;overflow:hidden}
+.hero h1{font-size:clamp(22px,4vw,34px);line-height:1.2;margin:10px 0}
+.hero p{opacity:.92;margin:0 0 16px}
+.hero .btn{background:#fff;color:#e11d48;border-color:#fff;font-weight:700;box-shadow:none}
+.pill{background:rgba(255,255,255,.22);padding:4px 12px;border-radius:99px;font-size:13px}
+.hv svg{width:100%;max-height:200px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hv{display:none}}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:20px}
+.feat div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;text-align:center;font-size:14px}
+.card{position:relative;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(0,0,0,.14)}
+.card .btn{margin-top:auto}
+.ic{padding:6px;border-radius:7px;background:#fff;border:0;min-height:218px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ic svg,.ic img{width:100%;height:220px;object-fit:contain;display:block;transition:transform .25s}
+.ic img{background:#fff;border-radius:8px}.ic img[src='']{display:none}
+.card:hover .ic svg{transform:scale(1.07)}
+.ic.big svg,.ic.big img{height:300px}
+.th{width:56px;height:56px;border-radius:10px;flex:none;overflow:hidden;background:var(--bg)}
+.th svg,.th img{width:100%;height:100%;object-fit:contain;background:#fff}
+.bdg{position:absolute;top:10px;left:10px;z-index:1;background:var(--pri);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}
+.bdg.out{background:#6b7280}
+.stars{color:#f59e0b;font-size:13px}
+.old{color:var(--mut);text-decoration:line-through;font-size:13px;margin-left:6px}
+.price{font-size:17px}
+.pri{box-shadow:0 4px 10px rgba(225,29,72,.28)}
+.btn{transition:.15s}
+.chip{border-radius:99px}
+.md{box-shadow:0 20px 50px rgba(0,0,0,.35)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo" onclick="go('home')">🛍️ ShopVN</span>
+  <input id="q" placeholder="Tìm sản phẩm…" oninput="S.q=this.value;go('home',1)">
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main><footer>© 2026 ShopVN · Đồ án website bán hàng</footer>
+<div id="m"></div><div id="toast"></div>
+<script>
+const K='shopvn_v1';
+let S={products:[],users:[],orders:[],cart:[],reviews:[],pid:0,user:null,view:'home',q:'',cat:'Tất cả',sort:''};
+const $=s=>document.querySelector(s);
+const fmt=n=>Number(n).toLocaleString('vi-VN')+'₫';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Ảnh sản phẩm: ưu tiên ảnh thật từ Wikimedia Commons; nếu ảnh không tải được,
+   tự quay về hình minh họa dự phòng để không làm vỡ giao diện. */
+const PRODUCT_PHOTOS={
+ 'iPhone 15 128GB':'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=85',
+ 'Samsung Galaxy S24':'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=800&q=85',
+ 'Xiaomi Redmi Note 13':'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=85',
+ 'Samsung Galaxy A55 5G':'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=800&q=85',
+ 'OPPO Reno 12 5G':'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=85',
+ 'vivo V40 5G':'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=800&q=85',
+ 'realme 13 5G':'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=85',
+ 'HONOR X9b':'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=85',
+ 'iPhone 14 128GB':'https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=800&q=85',
+ 'Samsung Galaxy A35 5G':'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=800&q=85',
+ 'MacBook Air M2':'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=85',
+ 'Dell Inspiron 15':'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=85',
+ 'Asus TUF Gaming':'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=85',
+ 'Lenovo LOQ Gaming':'https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=85',
+ 'HP Pavilion 15':'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=85',
+ 'Acer Nitro V 15':'https://images.unsplash.com/photo-1593642634367-d91a135587b5?auto=format&fit=crop&w=800&q=85',
+ 'iPad Gen 10':'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=85',
+ 'Samsung Galaxy Tab S9 FE':'https://images.unsplash.com/photo-1561154108-9f7b7c6f1a82?auto=format&fit=crop&w=800&q=85',
+ 'Apple Watch SE':'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=800&q=85',
+ 'Samsung Galaxy Watch 6':'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=85',
+ 'Tai nghe Bluetooth':'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85',
+ 'AirPods Pro 2':'https://images.unsplash.com/photo-1603351154351-5e2d0600bb77?auto=format&fit=crop&w=800&q=85',
+ 'Sạc nhanh 65W':'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=85',
+ 'Chuột không dây':'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=85',
+ 'Bàn phím cơ gaming':'https://images.unsplash.com/photo-1587819749842-6c3b4f9f1b0e?auto=format&fit=crop&w=800&q=85',
+ 'Ổ cứng SSD 1TB':'https://images.unsplash.com/photo-1597872200969-2b65d7b7f6b3?auto=format&fit=crop&w=800&q=85',
+ 'RAM laptop 16GB DDR4':'https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=85',
+ 'Màn hình gaming 24 inch':'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=85',
+ 'Webcam Full HD':'https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=800&q=85',
+ 'Loa Bluetooth':'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=85',
+ 'Cáp USB-C':'https://images.unsplash.com/photo-1615526675159-e248c3021d3f?auto=format&fit=crop&w=800&q=85',
+ 'Pin sạc dự phòng 20000mAh':'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=85',
+ 'Router Wi-Fi 6':'https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=800&q=85',
+ 'Máy in HP LaserJet':'https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=800&q=85',
+ 'USB 128GB':'https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=800&q=85',
+};
+
+function seed(){return [
+['iPhone 15 128GB',19990000,'Điện thoại','📱',15,'Chip A16, camera 48MP, cổng USB-C.'],
+['Samsung Galaxy S24',17990000,'Điện thoại','📱',20,'Màn hình AMOLED 120Hz, AI thông minh.'],
+['Xiaomi Redmi Note 13',4990000,'Điện thoại','📲',40,'Pin 5000mAh, sạc nhanh, giá tốt.'],
+['Samsung Galaxy A55 5G',8990000,'Điện thoại','📱',18,'Điện thoại Samsung dòng Galaxy A.'],
+['OPPO Reno 12 5G',10990000,'Điện thoại','📱',16,'Điện thoại OPPO thiết kế mỏng nhẹ.'],
+['vivo V40 5G',11990000,'Điện thoại','📱',12,'Điện thoại vivo camera chân dung.'],
+['realme 13 5G',7490000,'Điện thoại','📱',20,'Điện thoại realme hỗ trợ kết nối 5G.'],
+['HONOR X9b',6990000,'Điện thoại','📱',14,'Điện thoại HONOR pin dung lượng lớn.'],
+['iPhone 14 128GB',14990000,'Điện thoại','📱',10,'iPhone màn hình OLED và camera kép.'],
+['Samsung Galaxy A35 5G',6990000,'Điện thoại','📱',15,'Điện thoại Samsung màn hình Super AMOLED.'],
+['MacBook Air M2',24990000,'Laptop','💻',8,'Mỏng nhẹ, chip M2.'],
+['Dell Inspiron 15',13990000,'Laptop','💻',12,'Laptop Dell dùng học tập và văn phòng.'],
+['Asus TUF Gaming',21990000,'Laptop','🖥️',6,'Laptop gaming RTX, màn hình tần số quét cao.'],
+['Lenovo LOQ Gaming',19990000,'Laptop','💻',7,'Laptop gaming Lenovo.'],
+['HP Pavilion 15',15990000,'Laptop','💻',9,'Laptop HP cho học tập và văn phòng.'],
+['Acer Nitro V 15',18990000,'Laptop','💻',8,'Laptop gaming Acer.'],
+['iPad Gen 10',8990000,'Máy tính bảng','📟',15,'Máy tính bảng màn hình 10.9 inch.'],
+['Samsung Galaxy Tab S9 FE',9990000,'Máy tính bảng','📟',10,'Máy tính bảng Samsung.'],
+['Apple Watch SE',6490000,'Đồng hồ','⌚',18,'Đồng hồ thông minh theo dõi hoạt động.'],
+['Samsung Galaxy Watch 6',5990000,'Đồng hồ','⌚',12,'Đồng hồ thông minh Samsung.'],
+['Tai nghe Bluetooth',590000,'Phụ kiện','🎧',60,'Tai nghe không dây tiện dụng.'],
+['AirPods Pro 2',5490000,'Phụ kiện','🎧',20,'Tai nghe không dây Apple.'],
+['Sạc nhanh 65W',350000,'Phụ kiện','🔌',80,'Sạc đa năng cho điện thoại và laptop.'],
+['Chuột không dây',250000,'Phụ kiện','🖱️',50,'Chuột không dây dùng cho máy tính.'],
+['Bàn phím cơ gaming',890000,'Phụ kiện','⌨️',25,'Bàn phím cơ dành cho chơi game.'],
+['Ổ cứng SSD 1TB',1890000,'Linh kiện PC','💾',16,'Ổ cứng SSD dung lượng 1TB.'],
+['RAM laptop 16GB DDR4',790000,'Linh kiện PC','🧩',22,'Bộ nhớ RAM laptop DDR4 16GB.'],
+['Màn hình gaming 24 inch',2790000,'Linh kiện PC','🖥️',10,'Màn hình máy tính 24 inch.'],
+['Webcam Full HD',490000,'Phụ kiện','📷',30,'Webcam Full HD cho học và họp trực tuyến.'],
+['Loa Bluetooth',690000,'Phụ kiện','🔊',28,'Loa không dây nhỏ gọn.'],
+['Cáp USB-C',99000,'Phụ kiện','🔗',100,'Cáp sạc USB-C.'],
+['Pin sạc dự phòng 20000mAh',590000,'Phụ kiện','🔋',40,'Pin sạc dự phòng dung lượng 20000mAh.'],
+['Router Wi-Fi 6',1290000,'Thiết bị mạng','📡',14,'Bộ phát Wi-Fi 6.'],
+['Máy in HP LaserJet',3290000,'Máy in','🖨️',5,'Máy in laser đen trắng.'],
+['USB 128GB',199000,'Lưu trữ','💽',50,'USB lưu trữ dữ liệu 128GB.']
+].map((a,i)=>({id:i+1,name:a[0],price:a[1],cat:a[2],icon:a[3],stock:a[4],desc:a[5],img:PRODUCT_PHOTOS[a[0]]||''}))}
+const EXTRA_PRODUCTS=seed();
+
+function load(){try{const d=JSON.parse(localStorage.getItem(K)||'null');if(d)Object.assign(S,d)}catch(e){}
+ if(!S.products.length){S.products=seed();S.users=[{id:1,name:'Quản trị viên',email:'admin@shop.vn',pass:'admin123',admin:true}]}
+ S.products=S.products.filter(p=>p.cat!=='Thời trang'&&!['Áo thun basic','Giày sneaker','Balo laptop'].includes(p.name));
+ S.products.forEach(p=>{if(PRODUCT_PHOTOS[p.name])p.img=PRODUCT_PHOTOS[p.name]});
+ const names=new Set(S.products.map(p=>p.name));
+ EXTRA_PRODUCTS.forEach(p=>{if(!names.has(p.name)){S.products.push({...p,id:Math.max(0,...S.products.map(x=>Number(x.id)||0))+1});names.add(p.name)}});
+ if(S.cat==='Thời trang')S.cat='Tất cả';save()}
+function save(){try{localStorage.setItem(K,JSON.stringify({products:S.products,users:S.users,orders:S.orders,cart:S.cart,reviews:S.reviews,user:S.user}))}catch(e){}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+function modal(h){$('#m').innerHTML='<div class="ov" onclick="if(event.target===this)closeM()"><div class="md">'+h+'</div></div>'}
+function closeM(){$('#m').innerHTML=''}
+function go(v,keep){S.view=v;if(!keep)window.scrollTo(0,0);draw()}
+function nav(){const n=S.cart.reduce((a,c)=>a+c.qty,0),u=S.user;
+ $('#nav').innerHTML=`<button class="btn" onclick="go('home')">Cửa hàng</button><button class="btn" onclick="go('cart')">🛒 Giỏ (${n})</button>`+
+ (u?`<button class="btn" onclick="go('orders')">Đơn hàng</button>`:'')+
+ (u&&u.admin?`<button class="btn" onclick="go('admin')">Quản trị</button>`:'')+
+ (u?`<button class="btn" onclick="logout()">${esc(u.name)} ⏻</button>`:`<button class="btn pri" onclick="authM()">Đăng nhập</button>`)}
+function draw(){nav();({home,cart,orders,admin,pdetail}[S.view]||home)()}
+
+/* ---- Hình ảnh sản phẩm (SVG) ---- */
+const ART={'iPhone 15 128GB':['phone','#e8e4da',0,'#f59e0b'],'Samsung Galaxy S24':['phone','#b8a6d9',1,'#8b5cf6'],'Xiaomi Redmi Note 13':['phone','#2b3a55',2,'#3b82f6'],
+'MacBook Air M2':['laptop','#c9ccd1',0,'#64748b'],'Dell Inspiron 15':['laptop','#6b7280',1,'#0ea5e9'],'Asus TUF Gaming':['laptop','#2a2a2e',2,'#f97316'],
+'Tai nghe Bluetooth':['headset','#2d3340',0,'#ec4899'],'Sạc nhanh 65W':['charger','#f3f4f6',0,'#10b981'],'Chuột không dây':['mouse','#374151',0,'#6366f1'],
+'Áo thun basic':['tshirt','#2563eb',0,'#ef4444'],'Giày sneaker':['shoe','#f8fafc',0,'#14b8a6'],'Balo laptop':['backpack','#1e3a5f',0,'#f59e0b']};
+const sale=p=>p.id<100&&p.id%3===0?10:0,tint=p=>(ART[p.name]||[0,0,0,'#64748b'])[3];
+window.productFallbackSvg=function(name){const p=S.products.find(x=>x.name===name);if(!p)return '<span>Ảnh sản phẩm</span>';const copy={...p,img:''};return art(copy)};
+// Ảnh dự phòng theo nhóm: nếu một đường dẫn ảnh bị lỗi, thử ảnh sản phẩm cùng loại trước khi dùng hình minh họa.
+const CATEGORY_FALLBACK_PHOTOS={
+ 'Điện thoại':'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=85',
+ 'Laptop':'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=85',
+ 'Máy tính bảng':'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=85',
+ 'Đồng hồ':'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=800&q=85',
+ 'Phụ kiện':'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85',
+ 'Linh kiện PC':'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=85',
+ 'Thiết bị mạng':'https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=800&q=85',
+ 'Máy in':'https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=800&q=85',
+ 'Lưu trữ':'https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=800&q=85'
+};
+window.productFallbackPhoto=function(name){const p=S.products.find(x=>x.name===name);return p?(CATEGORY_FALLBACK_PHOTOS[p.cat]||CATEGORY_FALLBACK_PHOTOS['Phụ kiện']):''};
+function art(p){
+ if(p.img)return `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=window.productFallbackPhoto('${esc(p.name)}')}else{this.onerror=null;this.outerHTML=window.productFallbackSvg('${esc(p.name)}')}">`;
+ const [t,c,v]=ART[p.name]||[{'Điện thoại':'phone','Laptop':'laptop','Máy tính bảng':'phone','Đồng hồ':'box'}[p.cat]||'box','#64748b',0],i='g'+(p.id%1e5);
+ const g=`<defs><linearGradient id="${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>`;
+ const cam=[`<rect x="110" y="22" width="26" height="26" rx="7" fill="rgba(0,0,0,.35)"/><circle cx="117" cy="29" r="4.5" fill="#111"/><circle cx="129" cy="29" r="4.5" fill="#111"/><circle cx="117" cy="41" r="4.5" fill="#111"/>`,
+ `<circle cx="118" cy="30" r="5" fill="#111"/><circle cx="118" cy="44" r="5" fill="#111"/><circle cx="118" cy="58" r="5" fill="#111"/>`,
+ `<rect x="110" y="22" width="40" height="30" rx="8" fill="rgba(0,0,0,.4)"/><circle cx="123" cy="37" r="9" fill="#111"/><circle cx="123" cy="37" r="4" fill="#334"/><circle cx="141" cy="29" r="3" fill="#111"/><circle cx="141" cy="43" r="3" fill="#111"/>`][v]||'';
+ const notch=[`<rect x="62" y="17" width="18" height="6" rx="3" fill="#000"/>`,`<circle cx="71" cy="20" r="2.5" fill="#000"/>`,`<path d="M63 13h16v3a8 4 0 0 1-16 0z" fill="#0b0b0f"/>`][v]||'';
+ const B={
+ phone:`<rect x="104" y="16" width="58" height="132" rx="11" fill="${c}" stroke="rgba(0,0,0,.25)"/>${cam}<rect x="40" y="8" width="62" height="144" rx="13" fill="#0b0b0f" stroke="${c}" stroke-width="2.5"/><rect x="45" y="13" width="52" height="134" rx="9" fill="url(#${i})"/>${notch}<text x="71" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="system-ui">9:41</text>`,
+ laptop:`<rect x="38" y="24" width="124" height="82" rx="6" fill="#16181d" stroke="${c}" stroke-width="3"/><rect x="43" y="29" width="114" height="72" rx="3" fill="url(#${i})"/>${v<2?'<circle cx="100" cy="65" r="9" fill="rgba(255,255,255,.4)"/>':'<text x="100" y="72" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="system-ui">TUF</text>'}<path d="M20 108h160l-8 12a6 6 0 0 1-5 3H33a6 6 0 0 1-5-3z" fill="${c}"/>${v==2?'<path d="M20 108h160l-3 5H23z" fill="#f97316"/>':''}<rect x="84" y="108" width="32" height="4" rx="2" fill="rgba(0,0,0,.25)"/>`,
+ headset:`<path d="M48 100C48 28 152 28 152 100" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"/><rect x="34" y="88" width="28" height="52" rx="13" fill="${c}"/><rect x="138" y="88" width="28" height="52" rx="13" fill="${c}"/><rect x="34" y="96" width="9" height="36" rx="4" fill="rgba(255,255,255,.25)"/><rect x="157" y="96" width="9" height="36" rx="4" fill="rgba(255,255,255,.25)"/>`,
+ charger:`<rect x="62" y="34" width="76" height="92" rx="14" fill="${c}" stroke="#d1d5db" stroke-width="2"/><rect x="82" y="16" width="8" height="20" rx="2" fill="#9ca3af"/><rect x="110" y="16" width="8" height="20" rx="2" fill="#9ca3af"/><text x="100" y="86" text-anchor="middle" font-size="22" font-weight="800" fill="#10b981" font-family="system-ui">65W</text><rect x="86" y="108" width="28" height="7" rx="3.5" fill="#374151"/>`,
+ mouse:`<path d="M100 18C136 18 150 50 150 92C150 132 130 150 100 150C70 150 50 132 50 92C50 50 64 18 100 18Z" fill="${c}"/><path d="M100 18V74M52 76H148" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none"/><rect x="95" y="36" width="10" height="24" rx="5" fill="#6366f1"/>`,
+ tshirt:`<path d="M68 22L42 34 20 62l24 16 14-10v72h84V68l14 10 24-16-22-28-26-12c-6 14-18 20-32 20S74 36 68 22z" fill="${c}"/><path d="M68 22c6 14 18 20 32 20s26-6 32-20" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="4"/>`,
+ shoe:`<path d="M24 96V62q0-8 9-8h26q6 14 22 18l44 8c28 6 52 12 52 34v6H24z" fill="${c}" stroke="#cbd5e1" stroke-width="2"/><rect x="20" y="108" width="162" height="14" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M68 72l8 8M80 76l8 8M92 80l8 8" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><path d="M60 100q40-4 90 2" stroke="#14b8a6" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ backpack:`<path d="M80 38c0-14 8-22 20-22s20 8 20 22" fill="none" stroke="${c}" stroke-width="7"/><rect x="52" y="32" width="96" height="116" rx="30" fill="${c}"/><rect x="66" y="88" width="68" height="46" rx="12" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.3)"/><path d="M74 102h52" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><path d="M70 58h60" stroke="rgba(255,255,255,.3)" stroke-width="3"/><rect x="44" y="70" width="10" height="40" rx="5" fill="rgba(0,0,0,.25)"/><rect x="146" y="70" width="10" height="40" rx="5" fill="rgba(0,0,0,.25)"/>`,
+ box:`<rect x="50" y="50" width="100" height="80" rx="6" fill="${c}"/><path d="M50 72h100" stroke="rgba(255,255,255,.4)"/>`};
+ return `<svg viewBox="0 0 200 160" role="img" aria-label="${esc(p.name)}">${g}<ellipse cx="100" cy="153" rx="62" ry="3.5" fill="rgba(0,0,0,.14)"/>${B[t]||B.box}</svg>`}
+function hero(){return `<section class="hero"><div><span class="pill">Ưu đãi hôm nay</span><h1>Thế giới công nghệ – giá tốt mỗi ngày</h1><p>Giá tốt mỗi ngày, giao nhanh toàn quốc, đổi trả trong 7 ngày.</p><button class="btn" onclick="document.querySelector('.grid').scrollIntoView({behavior:'smooth'})">Mua ngay</button></div><div class="hv">${art(S.products[0]||{})}</div></section><div class="feat"><div>🚚 Giao hàng nhanh</div><div>🛡️ Bảo hành chính hãng</div><div>↩️ Đổi trả 7 ngày</div><div>💳 Thanh toán linh hoạt</div></div>`}
+
+/* ---- Cửa hàng ---- */
+function home(){
+ const cats=['Tất cả',...new Set(S.products.map(p=>p.cat))];
+ let l=S.products.filter(p=>(S.cat==='Tất cả'||p.cat===S.cat)&&p.name.toLowerCase().includes(S.q.toLowerCase()));
+ if(S.sort==='asc')l.sort((a,b)=>a.price-b.price);if(S.sort==='desc')l.sort((a,b)=>b.price-a.price);
+ $('#app').innerHTML=`${S.q?'':hero()}<div class="chips">${cats.map(c=>`<button class="btn chip ${c===S.cat?'on':''}" onclick="S.cat='${esc(c)}';draw()">${esc(c)}</button>`).join('')}
+ <select style="width:auto;margin-left:auto" onchange="S.sort=this.value;draw()"><option value="">Sắp xếp</option><option value="asc"${S.sort==='asc'?' selected':''}>Giá tăng dần</option><option value="desc"${S.sort==='desc'?' selected':''}>Giá giảm dần</option></select></div>
+ <div class="grid">${l.map(p=>`<div class="card">${p.stock<1?'<span class="bdg out">Hết hàng</span>':sale(p)?'<span class="bdg">-'+sale(p)+'%</span>':''}<div class="ic" style="--t:${tint(p)}" onclick="detail(${p.id})">${art(p)}</div>
+ <b style="cursor:pointer" onclick="detail(${p.id})">${esc(p.name)}</b><span class="stars">★ ${(4.5+p.id%5/10).toFixed(1)} <span class="mut">(${20+p.id%7*13})</span></span><span><span class="price">${fmt(p.price)}</span>${sale(p)?`<span class="old">${fmt(Math.round(p.price/(1-sale(p)/100)/1000)*1000)}</span>`:''}</span>
+ <span class="mut">${p.stock>0?'Còn '+p.stock+' sản phẩm':'Hết hàng'}</span>
+ <button class="btn pri" ${p.stock<1?'disabled':''} onclick="add(${p.id},1)">Thêm vào giỏ</button></div>`).join('')||'<p class="mut">Không tìm thấy sản phẩm.</p>'}</div>`}
+function detail(id){S.pid=id;go('pdetail')}
+function quick(id){const p=S.products.find(x=>x.id===id);if(!p)return;
+ modal(`<div class="ic big" style="--t:${tint(p)};cursor:default">${art(p)}</div><h2 style="margin-top:12px">${esc(p.name)}</h2>
+ <span class="tag">${esc(p.cat)}</span><p>${esc(p.desc)}</p><p class="price" style="font-size:20px">${fmt(p.price)}</p>
+ <label>Số lượng</label><input id="dq" type="number" min="1" max="${p.stock}" value="1">
+ <div style="display:flex;gap:8px;margin-top:14px"><button class="btn pri" ${p.stock<1?'disabled':''} onclick="add(${p.id},+$('#dq').value||1);closeM()">Thêm vào giỏ</button><button class="btn" onclick="closeM()">Đóng</button></div>`)}
+function add(id,q){const p=S.products.find(x=>x.id===id),c=S.cart.find(x=>x.id===id),n=(c?c.qty:0)+q;
+ if(n>p.stock){toast('Vượt quá số lượng tồn kho');return}
+ c?c.qty=n:S.cart.push({id,qty:q});save();nav();toast('Đã thêm vào giỏ hàng')}
+
+/* ---- Trang chi tiết sản phẩm ---- */
+const SPECS={'iPhone 15 128GB':[['Màn hình','6.1" OLED Super Retina XDR'],['Chip','Apple A16 Bionic'],['Camera sau','48MP + 12MP'],['RAM / Bộ nhớ','6GB / 128GB'],['Pin','Khoảng 3349 mAh'],['Cổng sạc','USB-C']],
+'Samsung Galaxy S24':[['Màn hình','6.2" Dynamic AMOLED 2X, 120Hz'],['Chip','Exynos 2400 / Snapdragon 8 Gen 3 (tùy thị trường)'],['Camera sau','50MP + 12MP + 10MP'],['RAM / Bộ nhớ','8GB / 128GB'],['Pin','4000 mAh']],
+'Xiaomi Redmi Note 13':[['Màn hình','6.67" AMOLED, 120Hz'],['Chip','Snapdragon 685 (bản 4G)'],['Camera chính','108MP'],['Pin','5000 mAh, sạc nhanh 33W']],
+'MacBook Air M2':[['Màn hình','13.6" Liquid Retina'],['Chip','Apple M2 (8 nhân CPU)'],['RAM / SSD','8GB / 256GB'],['Pin','Lên đến 18 giờ'],['Trọng lượng','1.24 kg']],
+'Dell Inspiron 15':[['Màn hình','15.6" Full HD'],['CPU','Intel Core i5'],['RAM','16GB'],['Ổ cứng','SSD 512GB'],['Hệ điều hành','Windows 11']],
+'Asus TUF Gaming':[['Màn hình','15.6" Full HD, 144Hz'],['Card đồ họa','NVIDIA RTX 4050'],['RAM','16GB'],['Ổ cứng','SSD 512GB'],['Bàn phím','Có đèn nền']],
+'Tai nghe Bluetooth':[['Kết nối','Bluetooth 5.3'],['Tính năng','Chống ồn chủ động'],['Thời lượng pin','Khoảng 30 giờ'],['Cổng sạc','USB-C']],
+'Sạc nhanh 65W':[['Công suất','65W'],['Cổng ra','1 USB-C + 1 USB-A'],['Chuẩn sạc','Power Delivery'],['An toàn','Chống quá nhiệt, quá dòng']],
+'Chuột không dây':[['Kết nối','2.4GHz + Bluetooth'],['Độ nhạy','1600 DPI'],['Nguồn','Pin AA'],['Đặc điểm','Click êm, công thái học']],
+'Áo thun basic':[['Chất liệu','Cotton 100%'],['Kiểu dáng','Regular fit'],['Kích cỡ','S, M, L, XL'],['Cách giặt','Giặt máy, không tẩy']],
+'Giày sneaker':[['Chất liệu','Vải canvas + đế cao su'],['Kích cỡ','38 - 44'],['Phong cách','Thể thao, năng động']],
+'Balo laptop':[['Ngăn laptop','Vừa 15.6 inch'],['Chất liệu','Vải chống nước'],['Ngăn chứa','3 ngăn chính'],['Quai đeo','Đệm êm, chỉnh được']]};
+const REV=[['Nguyễn Minh Anh',5,'Sản phẩm đúng như mô tả, giao hàng nhanh, đóng gói cẩn thận.'],['Trần Quốc Bảo',4,'Chất lượng tốt trong tầm giá, sẽ ủng hộ shop lần sau.']];
+const qd=()=>Math.max(1,+$('#dq').value||1),stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function pdetail(){
+ const p=S.products.find(x=>x.id===S.pid);if(!p){go('home');return}
+ const sp=SPECS[p.name]||[['Danh mục',p.cat],['Tình trạng',p.stock>0?'Còn hàng':'Hết hàng']],rv=[...S.reviews.filter(r=>r.pid===p.id),...REV.map(r=>({name:r[0],n:r[1],t:r[2],d:''}))],
+ rel=S.products.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4),s=sale(p),old=s?Math.round(p.price/(1-s/100)/1000)*1000:0;
+ $('#app').innerHTML=`<p class="mut"><a href="#" onclick="go('home');return false">Cửa hàng</a> › ${esc(p.cat)} › ${esc(p.name)}</p>
+ <div class="two box"><div class="ic big" style="--t:${tint(p)}">${art(p)}</div><div>
+ <h2 style="font-size:24px">${esc(p.name)}</h2><div class="stars">★★★★★ ${(4.5+p.id%5/10).toFixed(1)} <span class="mut">· ${rv.length+20+p.id%7*13} đánh giá · Đã bán ${100+p.id*37%900}</span></div>
+ <p><span class="price" style="font-size:28px">${fmt(p.price)}</span>${old?`<span class="old">${fmt(old)}</span> <span class="tag">-${s}%</span>`:''}</p>
+ <p>${esc(p.desc)}</p><p><span class="tag">${esc(p.cat)}</span> <span class="tag" style="color:${p.stock>0?'var(--ok)':'var(--pri)'}">${p.stock>0?'Còn hàng ('+p.stock+')':'Hết hàng'}</span></p>
+ <label>Số lượng</label><input id="dq" type="number" min="1" max="${p.stock}" value="1" style="width:100px">
+ <div style="display:flex;gap:8px;margin:14px 0;flex-wrap:wrap"><button class="btn" ${p.stock<1?'disabled':''} onclick="add(${p.id},qd())">🛒 Thêm vào giỏ</button><button class="btn pri" ${p.stock<1?'disabled':''} onclick="add(${p.id},qd());go('cart')">Mua ngay</button></div>
+ <div class="mut">🚚 Giao hàng toàn quốc · 🛡️ Bảo hành chính hãng · ↩️ Đổi trả trong 7 ngày</div></div></div>
+ <div class="box"><h2>Mô tả sản phẩm</h2><p>${esc(p.desc)}</p><p class="mut">Sản phẩm chính hãng, nguyên seal, được kiểm tra kỹ trước khi giao. Quý khách có thể đổi trả trong 7 ngày nếu sản phẩm lỗi do nhà sản xuất.</p></div>
+ <div class="box"><h2>Thông số chi tiết</h2>${sp.map(r=>`<div class="row"><span class="mut">${esc(r[0])}</span><b style="text-align:right">${esc(r[1])}</b></div>`).join('')}</div>
+ <div class="box"><h2>Đánh giá (${rv.length})</h2>${rv.map(r=>`<div class="row" style="align-items:flex-start"><div><b>${esc(r.name)}</b> <span class="stars">${stars(r.n)}</span><br>${esc(r.t)}</div><span class="mut">${r.d}</span></div>`).join('')}
+ ${S.user?`<label>Viết đánh giá của bạn</label><select id="rn" style="width:auto">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} ★</option>`).join('')}</select><textarea id="rt" rows="2" placeholder="Chia sẻ trải nghiệm của bạn…" style="margin-top:8px"></textarea><button class="btn pri" style="margin-top:10px" onclick="rate(${p.id})">Gửi đánh giá</button>`:'<p class="mut">Đăng nhập để viết đánh giá.</p>'}</div>
+ ${rel.length?`<h2>Sản phẩm liên quan</h2><div class="grid">${rel.map(x=>`<div class="card"><div class="ic" style="--t:${tint(x)}" onclick="detail(${x.id})">${art(x)}</div><b style="cursor:pointer" onclick="detail(${x.id})">${esc(x.name)}</b><span class="price">${fmt(x.price)}</span></div>`).join('')}</div>`:''}`}
+function rate(id){const t=$('#rt').value.trim();if(!t){toast('Hãy nhập nội dung đánh giá');return}
+ S.reviews.unshift({pid:id,name:S.user.name,n:+$('#rn').value,t,d:new Date().toLocaleDateString('vi-VN')});save();draw();toast('Cảm ơn bạn đã đánh giá')}
+
+/* ---- Giỏ hàng & thanh toán ---- */
+function cart(){
+ const items=S.cart.map(c=>({...c,p:S.products.find(x=>x.id===c.id)})).filter(x=>x.p);
+ const total=items.reduce((a,x)=>a+x.p.price*x.qty,0),u=S.user||{};
+ if(!items.length){$('#app').innerHTML='<div class="box"><h2>Giỏ hàng trống</h2><button class="btn pri" onclick="go(\'home\')">Tiếp tục mua sắm</button></div>';return}
+ $('#app').innerHTML=`<div class="two"><div class="box"><h2>Giỏ hàng</h2>${items.map(x=>`<div class="row"><span style="display:flex;gap:10px;align-items:center"><span class="th">${art(x.p)}</span><span><b>${esc(x.p.name)}</b><br><span class="mut">${fmt(x.p.price)}</span></span></span>
+ <span class="qty"><button class="btn sm" onclick="chg(${x.id},-1)">−</button>${x.qty}<button class="btn sm" onclick="chg(${x.id},1)">+</button></span>
+ <b>${fmt(x.p.price*x.qty)}</b><button class="btn sm" onclick="rm(${x.id})">Xóa</button></div>`).join('')}
+ <p style="text-align:right;font-size:18px">Tổng: <span class="price">${fmt(total)}</span></p></div>
+ <div class="box"><h2>Thông tin đặt hàng</h2>
+ <label>Họ tên</label><input id="cn" value="${esc(u.name||'')}">
+ <label>Số điện thoại</label><input id="cp" inputmode="tel">
+ <label>Địa chỉ giao hàng</label><textarea id="ca" rows="2"></textarea>
+ <label>Thanh toán</label><select id="cm"><option>Thanh toán khi nhận hàng (COD)</option><option>Chuyển khoản ngân hàng</option></select>
+ <button class="btn pri" style="width:100%;margin-top:14px" onclick="order()">Đặt hàng</button></div></div>`}
+function chg(id,d){const c=S.cart.find(x=>x.id===id),p=S.products.find(x=>x.id===id);
+ if(c.qty+d>p.stock){toast('Hết hàng tồn kho');return}c.qty+=d;if(c.qty<1)rm(id);else{save();draw()}}
+function rm(id){S.cart=S.cart.filter(x=>x.id!==id);save();draw()}
+function order(){
+ if(!S.user){authM();toast('Vui lòng đăng nhập để đặt hàng');return}
+ const n=$('#cn').value.trim(),ph=$('#cp').value.trim(),a=$('#ca').value.trim();
+ if(!n||!/^0\d{9}$/.test(ph)||!a){toast('Nhập đủ họ tên, SĐT (10 số) và địa chỉ');return}
+ const items=S.cart.map(c=>{const p=S.products.find(x=>x.id===c.id);return{id:p.id,name:p.name,price:p.price,qty:c.qty}});
+ for(const i of items){if(S.products.find(x=>x.id===i.id).stock<i.qty){toast('Sản phẩm '+i.name+' không đủ hàng');return}}
+ items.forEach(i=>S.products.find(x=>x.id===i.id).stock-=i.qty);
+ S.orders.unshift({id:Date.now(),uid:S.user.id,name:n,phone:ph,addr:a,pay:$('#cm').value,items,total:items.reduce((s,i)=>s+i.price*i.qty,0),status:'Chờ xử lý',date:new Date().toLocaleString('vi-VN')});
+ S.cart=[];save();toast('Đặt hàng thành công!');go('orders')}
+
+/* ---- Đơn hàng của tôi ---- */
+function orderRow(o,adm){return `<div class="box"><div class="row" style="border:0;padding:0"><b>Đơn #${String(o.id).slice(-6)}</b><span class="mut">${o.date}</span>
+ ${adm?`<select style="width:auto" onchange="setSt(${o.id},this.value)">${['Chờ xử lý','Đang giao','Hoàn thành','Đã hủy'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select>`:`<span class="tag">${o.status}</span>`}</div>
+ <p class="mut">${esc(o.name)} · ${esc(o.phone)} · ${esc(o.addr)} · ${esc(o.pay)}</p>
+ ${o.items.map(i=>`<div>${esc(i.name)} × ${i.qty} <span class="mut">(${fmt(i.price*i.qty)})</span></div>`).join('')}
+ <p class="price" style="text-align:right">Tổng: ${fmt(o.total)}</p></div>`}
+function orders(){
+ if(!S.user){authM();return}
+ const l=S.orders.filter(o=>o.uid===S.user.id);
+ $('#app').innerHTML='<h2>Đơn hàng của tôi</h2>'+(l.map(o=>orderRow(o)).join('')||'<p class="mut">Bạn chưa có đơn hàng nào.</p>')}
+
+/* ---- Tài khoản ---- */
+function authM(reg){modal(`<h2>${reg?'Đăng ký':'Đăng nhập'}</h2>${reg?'<label>Họ tên</label><input id="an">':''}
+ <label>Email</label><input id="ae" type="email"><label>Mật khẩu</label><input id="ap" type="password">
+ <button class="btn pri" style="width:100%;margin-top:14px" onclick="${reg?'doReg()':'doLogin()'}">${reg?'Tạo tài khoản':'Đăng nhập'}</button>
+ <p class="mut" style="text-align:center">${reg?'Đã có tài khoản?':'Chưa có tài khoản?'} <a href="#" onclick="authM(${!reg});return false">${reg?'Đăng nhập':'Đăng ký'}</a></p>
+ ${reg?'':'<p class="mut">Admin demo: admin@shop.vn / admin123</p>'}`)}
+function doLogin(){const u=S.users.find(x=>x.email===$('#ae').value.trim().toLowerCase()&&x.pass===$('#ap').value);
+ if(!u){toast('Sai email hoặc mật khẩu');return}S.user={id:u.id,name:u.name,admin:!!u.admin};save();closeM();toast('Xin chào '+u.name);draw()}
+function doReg(){const n=$('#an').value.trim(),e=$('#ae').value.trim().toLowerCase(),p=$('#ap').value;
+ if(!n||!/^\S+@\S+\.\S+$/.test(e)||p.length<6){toast('Nhập tên, email hợp lệ, mật khẩu ≥ 6 ký tự');return}
+ if(S.users.some(x=>x.email===e)){toast('Email đã được đăng ký');return}
+ const u={id:Date.now(),name:n,email:e,pass:p};S.users.push(u);S.user={id:u.id,name:n,admin:false};save();closeM();toast('Đăng ký thành công');draw()}
+function logout(){S.user=null;save();go('home')}
+
+/* ---- Quản trị ---- */
+function admin(){
+ if(!S.user||!S.user.admin){go('home');return}
+ const rev=S.orders.filter(o=>o.status!=='Đã hủy').reduce((a,o)=>a+o.total,0);
+ $('#app').innerHTML=`<h2>Quản trị</h2><div class="grid" style="margin-bottom:16px">
+ <div class="card"><span class="mut">Doanh thu</span><b class="price">${fmt(rev)}</b></div>
+ <div class="card"><span class="mut">Đơn hàng</span><b>${S.orders.length}</b></div>
+ <div class="card"><span class="mut">Sản phẩm</span><b>${S.products.length}</b></div>
+ <div class="card"><span class="mut">Khách hàng</span><b>${S.users.filter(u=>!u.admin).length}</b></div></div>
+ <div class="box"><div class="row" style="border:0;padding:0 0 8px"><b>Sản phẩm</b><button class="btn pri sm" onclick="prodM()">+ Thêm sản phẩm</button></div>
+ <div class="tbl">${S.products.map(p=>`<div class="row"><span style="display:flex;gap:8px;align-items:center"><span class="th">${art(p)}</span>${esc(p.name)} <span class="tag">${esc(p.cat)}</span></span><span>${fmt(p.price)} · Kho: ${p.stock}</span>
+ <span><button class="btn sm" onclick="prodM(${p.id})">Sửa</button> <button class="btn sm" onclick="delP(${p.id})">Xóa</button></span></div>`).join('')}</div></div>
+ <h2>Tất cả đơn hàng</h2>${S.orders.map(o=>orderRow(o,1)).join('')||'<p class="mut">Chưa có đơn hàng.</p>'}`}
+function setSt(id,s){const o=S.orders.find(x=>x.id===id);
+ if(s==='Đã hủy'&&o.status!=='Đã hủy')o.items.forEach(i=>{const p=S.products.find(x=>x.id===i.id);if(p)p.stock+=i.qty});
+ if(o.status==='Đã hủy'&&s!=='Đã hủy')o.items.forEach(i=>{const p=S.products.find(x=>x.id===i.id);if(p)p.stock-=i.qty});
+ o.status=s;save();draw();toast('Đã cập nhật trạng thái')}
+function prodM(id){const p=S.products.find(x=>x.id===id)||{name:'',price:'',cat:'',icon:'📦',stock:'',desc:''};
+ modal(`<h2>${id?'Sửa':'Thêm'} sản phẩm</h2><label>Tên</label><input id="pn" value="${esc(p.name)}">
+ <label>Giá (₫)</label><input id="pp" type="number" min="0" value="${p.price}"><label>Danh mục</label><input id="pc" value="${esc(p.cat)}">
+ <label>Link ảnh thật (tùy chọn)</label><input id="pu" value="${esc(p.img||'')}"><label>Biểu tượng (emoji)</label><input id="pi" value="${esc(p.icon)}"><label>Tồn kho</label><input id="ps" type="number" min="0" value="${p.stock}">
+ <label>Mô tả</label><textarea id="pd" rows="2">${esc(p.desc)}</textarea>
+ <div style="display:flex;gap:8px;margin-top:14px"><button class="btn pri" onclick="saveP(${id||0})">Lưu</button><button class="btn" onclick="closeM()">Hủy</button></div>`)}
+function saveP(id){const d={name:$('#pn').value.trim(),price:+$('#pp').value,cat:$('#pc').value.trim(),icon:$('#pi').value.trim()||'📦',img:$('#pu').value.trim(),stock:+$('#ps').value,desc:$('#pd').value.trim()};
+ if(!d.name||!d.cat||d.price<0||d.stock<0||isNaN(d.price)||isNaN(d.stock)){toast('Thông tin chưa hợp lệ');return}
+ if(id)Object.assign(S.products.find(x=>x.id===id),d);else S.products.push({id:Date.now(),...d});
+ save();closeM();draw();toast('Đã lưu sản phẩm')}
+function delP(id){if(!confirm('Xóa sản phẩm này?'))return;S.products=S.products.filter(x=>x.id!==id);S.cart=S.cart.filter(x=>x.id!==id);save();draw()}
+
+load();draw();
+</script>
+</body>
+</html>
